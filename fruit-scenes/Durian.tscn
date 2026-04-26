@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://cyq1lorvvypx3"]
+
+[ext_resource type="Script" uid="uid://ccrirpw1cnlur" path="res://fruit-scenes/durian.gd" id="1_u7ccx"]
+[ext_resource type="Texture2D" uid="uid://cn44bpdyge2ok" path="res://fruits/durian-1-25-25.png" id="1_y7jvu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2iet0"]
+radius = 22.627
+height = 60.7841
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rhavj"]
+radius = 30.2324
+
+[node name="RigidBody2D" type="RigidBody2D"]
+collision_layer = 4097
+collision_mask = 4097
+script = ExtResource("1_u7ccx")
+
+[node name="Durian-1-25-25" type="Sprite2D" parent="."]
+texture = ExtResource("1_y7jvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+rotation = 0.791521
+shape = SubResource("CapsuleShape2D_2iet0")
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4096
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(1, 2)
+rotation = -0.570595
+shape = SubResource("CircleShape2D_rhavj")

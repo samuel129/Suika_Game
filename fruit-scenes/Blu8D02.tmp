@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://doms4fqx08pbn"]
+
+[ext_resource type="Script" path="res://fruit-scenes/blueberry.gd" id="1_sxhqn"]
+[ext_resource type="Texture2D" uid="uid://enh2iy8ytjwh" path="res://fruits/blueberry-1-22-25.png" id="1_tub2t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ubg5r"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_22cf7"]
+radius = 11.0
+
+[node name="Blueberry" type="RigidBody2D" groups=["Blueberry"]]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_sxhqn")
+
+[node name="Blueberry-1-22-25" type="Sprite2D" parent="." groups=["Blueberry"]]
+texture = ExtResource("1_tub2t")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="." groups=["Blueberry"]]
+visible = false
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_ubg5r")
+
+[node name="CombineArea" type="Area2D" parent="." groups=["Blueberry"]]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea" groups=["Blueberry"]]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_22cf7")

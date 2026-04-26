@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdq77rbk3oqvs"]
+
+[ext_resource type="Script" uid="uid://de0sgu2bwhd7j" path="res://fruit-scenes/mango.gd" id="1_llod3"]
+[ext_resource type="Texture2D" uid="uid://ck0v05hwd4tdw" path="res://fruits/mango1-23-25.png" id="1_qki4n"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dodob"]
+radius = 10.9799
+height = 37.9926
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s1tmc"]
+radius = 15.2616
+height = 37.0932
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Mango"]]
+collision_layer = 257
+collision_mask = 257
+script = ExtResource("1_llod3")
+
+[node name="Mango" type="Sprite2D" parent="."]
+texture = ExtResource("1_qki4n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 2)
+rotation = 1.51031
+shape = SubResource("CapsuleShape2D_dodob")
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(-1, 2)
+rotation = -0.570595
+shape = SubResource("CapsuleShape2D_s1tmc")

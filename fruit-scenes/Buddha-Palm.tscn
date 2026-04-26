@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://v2birbbr4kdb"]
+
+[ext_resource type="Script" uid="uid://ju5c6w7jq83y" path="res://fruit-scenes/buddha_palm.gd" id="1_53aft"]
+[ext_resource type="Texture2D" uid="uid://3nv2vyuyrn2v" path="res://fruits/buddha-palm-1-25-25.png" id="1_bl6ra"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smkr1"]
+radius = 19.3059
+height = 48.1589
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Buddha-Palm"]]
+collision_layer = 513
+collision_mask = 513
+script = ExtResource("1_53aft")
+
+[node name="Buddha-Palm" type="Sprite2D" parent="."]
+texture = ExtResource("1_bl6ra")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-17, -20, -14, -17, -14, -9, -19, 2, -18, 6, -22, 8, -22, 11, -21, 16, -16, 21, -7, 21, -2, 18, -2, 13, 0, 10, 8, 10, 11, 12, 15, 11, 22, 7, 22, 0, 20, 0, 18, 7, 16, 0, 15, -9, 11, -18, -3, -21)
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 512
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(-3, 1)
+rotation = 0.709067
+shape = SubResource("CapsuleShape2D_smkr1")

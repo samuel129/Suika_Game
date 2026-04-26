@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsnqknt3g7633"]
+
+[ext_resource type="Script" uid="uid://dr32l18rdi8mq" path="res://fruit-scenes/pear.gd" id="1_4qt2c"]
+[ext_resource type="Texture2D" uid="uid://rkkdmk2q1emn" path="res://fruits/pear-1-23-25.png" id="1_txxsm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6wwj7"]
+radius = 13.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kkh78"]
+radius = 15.2616
+height = 37.0932
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jugo"]
+radius = 7.0
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Pear"]]
+collision_layer = 129
+collision_mask = 129
+script = ExtResource("1_4qt2c")
+
+[node name="Pear" type="Sprite2D" parent="."]
+texture = ExtResource("1_txxsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 6)
+shape = SubResource("CircleShape2D_6wwj7")
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 128
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(-1, 2)
+rotation = -0.570595
+shape = SubResource("CapsuleShape2D_kkh78")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-7, -7)
+shape = SubResource("CircleShape2D_0jugo")

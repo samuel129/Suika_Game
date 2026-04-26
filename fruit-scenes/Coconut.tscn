@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://cspyitnq4bvyy"]
+
+[ext_resource type="Texture2D" uid="uid://c5xa8mw3mdas0" path="res://fruits/coconut-1-25-25.png" id="1_ji11f"]
+[ext_resource type="Script" uid="uid://dvt721pinjrcn" path="res://fruit-scenes/coconut.gd" id="1_sj1dd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8403u"]
+radius = 27.1662
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htoxo"]
+radius = 31.0644
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Coconut"]]
+collision_layer = 1025
+collision_mask = 1025
+script = ExtResource("1_sj1dd")
+
+[node name="Coconut" type="Sprite2D" parent="."]
+texture = ExtResource("1_ji11f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_8403u")
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 1024
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(-1.19209e-07, 0)
+rotation = -0.570595
+shape = SubResource("CircleShape2D_htoxo")

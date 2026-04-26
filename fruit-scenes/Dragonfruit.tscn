@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmlb6775sdcss"]
+
+[ext_resource type="Script" uid="uid://br71hvpok6s3p" path="res://fruit-scenes/dragonfruit.gd" id="1_35hlu"]
+[ext_resource type="Texture2D" uid="uid://bo67ltckeeuxb" path="res://fruits/dragonfruit-1-25-25.png" id="1_ddfhp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jqt6h"]
+radius = 22.1909
+height = 64.0237
+
+[node name="RigidBody2D" type="RigidBody2D" groups=["Dragonfruit"]]
+collision_layer = 2049
+collision_mask = 2049
+script = ExtResource("1_35hlu")
+
+[node name="Dragonfruit" type="Sprite2D" parent="."]
+texture = ExtResource("1_ddfhp")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(11, -19, 15, -24, 24, -23, 22, -13, 23, 1, 19, 10, 19, 15, 5, 26, -12, 30, -27, 21, -27, 12, -19, -8, -10, -15, 1, -19)
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2048
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+position = Vector2(0, 2)
+rotation = 0.659365
+shape = SubResource("CapsuleShape2D_jqt6h")

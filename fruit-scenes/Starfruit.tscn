@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://cn5nmte27ndbc"]
+
+[ext_resource type="Texture2D" uid="uid://bo80cvykbk4cn" path="res://fruits/starfruit-1-23-25.png" id="1_jlen0"]
+[ext_resource type="Script" uid="uid://dmju02r5h47x5" path="res://fruit-scenes/starfruit.gd" id="1_wxchr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kuivp"]
+radius = 16.0
+
+[node name="Starfruit" type="RigidBody2D" groups=["Starfruit"]]
+collision_layer = 65
+collision_mask = 65
+script = ExtResource("1_wxchr")
+
+[node name="Starfruit" type="Sprite2D" parent="."]
+texture = ExtResource("1_jlen0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -15, -3, -15, -6, -10, -7, -5, -15, -2, -13, 3, -7, 4, -7, 10, -2, 15, 2, 13, 3, 6, 7, 11, 12, 11, 12, 6, 7, 0, 12, -6, 11, -11, 6, -11, 3, -9, 3, -12)
+
+[node name="CombineArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 64
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea"]
+shape = SubResource("CircleShape2D_kuivp")

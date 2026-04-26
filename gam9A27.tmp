@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgwkp4c3t5ctg"]
+
+[ext_resource type="Texture2D" uid="uid://cafhau4tyvqrf" path="res://play_area.png" id="1_p1f16"]
+[ext_resource type="Script" path="res://game.gd" id="1_t72kw"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_t72kw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0580509, 0.068575, 0.124005, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 900.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+texture = ExtResource("1_p1f16")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(600, 28, 591, 34, 593, 464, 308, 466, 308, 32, 299, 25, 300, 476, 600, 476)
